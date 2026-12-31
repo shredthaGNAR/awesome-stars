@@ -1,11 +1,15 @@
 name: 'Update by stargazed'
-# This workflow runs at 00:30 everyday
+# This workflow runs daily at 00:30 UTC and can also be started manually.
 on:
+  workflow_dispatch:
   schedule:
     -
       cron: '30 0 * * *'
 permissions:
   contents: write
+concurrency:
+  group: update-awesome-stars
+  cancel-in-progress: false
 jobs:
   build:
     name: 'stargazed update'
@@ -22,7 +26,7 @@ jobs:
           package-manager-cache: false
       -
         name: 'Install Package'
-        run: 'npm install --global stargazed'
+        run: 'npm install --global stargazed@3.4.0'
       -
         name: 'Update Repo'
         env:
